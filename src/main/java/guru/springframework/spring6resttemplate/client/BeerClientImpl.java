@@ -37,14 +37,8 @@ public class BeerClientImpl implements BeerClient {
 
         UriComponentsBuilder uriComponentsBuilder = UriComponentsBuilder.fromPath(GET_BEER_PATH);
 
-        // Build the chain dynamically
-        QueryParamHandler chain = new BeerNameHandler(beerName);
-        chain.linkWith(new BeerStyleHandler(beerStyle))
-                .linkWith(new ShowInventoryHandler(showInventory))
-                .linkWith(new PageNumberHandler(pageNumber))
-                .linkWith(new PageSizeHandler(pageSize));
-
-        // Execute the chain
+        // Get the prebuilt chain from the factory
+        QueryParamHandler chain = QueryParamChainFactory.createChain(beerName, beerStyle, showInventory, pageNumber, pageSize);
         chain.handle(uriComponentsBuilder);
 
 
